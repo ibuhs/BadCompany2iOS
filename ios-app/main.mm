@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -30,7 +31,7 @@ std::vector<std::string> g_shader_store_seeding;
 class Bfbc2App final : public rex::app::TitleApp {
  public:
   Bfbc2App() : TitleApp("bfbc2", kPPCImageConfig) {
-    bfbc2::PreferSynchronousShaderCompilation();
+    bfbc2::ConfigureShaders(background_shaders::Enabled(bfbc2::kBackgroundByDefault));
   }
 
  protected:

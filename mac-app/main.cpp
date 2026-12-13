@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class Bfbc2App : public rex::app::TitleApp {
  public:
   Bfbc2App() : TitleApp("bfbc2", kPPCImageConfig) {
-    bfbc2::PreferSynchronousShaderCompilation();
+    // BFBC2_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("BFBC2_BACKGROUND_SHADERS");
+    bfbc2::ConfigureShaders(background ? *background == '1' : bfbc2::kBackgroundByDefault);
   }
 
  protected:
